@@ -233,3 +233,14 @@ install(
     DESTINATION "${CMAKECONFIG_INSTALL_DIR}"
 )
 include(CPackConfig)
+
+if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
+    set(QXLSX_IS_TOP_LEVEL ON)
+else()
+    set(QXLSX_IS_TOP_LEVEL OFF)
+endif()
+option(QXLSX_BUILD_TESTS "Build the unit tests" ${QXLSX_IS_TOP_LEVEL})
+if(QXLSX_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
