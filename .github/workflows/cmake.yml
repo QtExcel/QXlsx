@@ -90,6 +90,9 @@ jobs:
           _MP_VCPDB_SRV_OPTS: "-S"
         run: cmake --build ./build
 
+      - name: Run tests
+        run: ctest --test-dir ./build --output-on-failure
+
       - name: Cleanup Stuck Processes (Windows Only)
         if: always() && runner.os == 'Windows'
         shell: pwsh
